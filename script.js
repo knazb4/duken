@@ -203,6 +203,31 @@ function builtinSort(input) {
 
 SORTERS.builtin = builtinSort;
 
+// ===== Шаг 7: сортировка по отделам =====
+function byCategoryThenPrice(a, b) {
+  const categoryCompare = a.category.localeCompare(b.category);
+
+  if (categoryCompare !== 0) {
+    return categoryCompare;
+  }
+
+  return a.price - b.price;
+}
+
+const categoriesBtn = document.querySelector('#categories');
+
+categoriesBtn.addEventListener('click', () => {
+  const list = [...state.list].sort(byCategoryThenPrice);
+
+  state.list = list;
+
+  console.log('По отделам:', list.map(item => item.name).join(', '));
+
+  resultEl.textContent = 'Сортировка по отделам и цене';
+
+  render();
+});
+
 // ===== Вывод: витрина, строка замера, сообщение — готово =====
 function formatPrice(price) {
   return `${price} ₸`;
