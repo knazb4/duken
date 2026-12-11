@@ -186,6 +186,23 @@ function insertionSort(input) {
 
 SORTERS.insertion = insertionSort;
 
+// ===== Шаг 6: встроенный sort =====
+function builtinSort(input) {
+  let comparisons = 0;
+
+  const list = [...input].sort((a, b) => {
+    comparisons++;
+    return a.price - b.price;
+  });
+
+  return {
+    list,
+    comparisons
+  };
+}
+
+SORTERS.builtin = builtinSort;
+
 // ===== Вывод: витрина, строка замера, сообщение — готово =====
 function formatPrice(price) {
   return `${price} ₸`;
