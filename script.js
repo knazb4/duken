@@ -154,6 +154,38 @@ function selectionSort(input) {
 
 SORTERS.selection = selectionSort;
 
+// ===== Шаг 5: сортировка вставками =====
+function insertionSort(input) {
+  const list = [...input];
+
+  let comparisons = 0;
+  let swaps = 0;
+
+  for (let i = 1; i < list.length; i++) {
+    let j = i;
+
+    while (j > 0) {
+      comparisons++;
+
+      if (list[j - 1].price <= list[j].price) {
+        break;
+      }
+
+      swap(list, j - 1, j);
+      swaps++;
+      j--;
+    }
+  }
+
+  return {
+    list,
+    comparisons,
+    swaps
+  };
+}
+
+SORTERS.insertion = insertionSort;
+
 // ===== Вывод: витрина, строка замера, сообщение — готово =====
 function formatPrice(price) {
   return `${price} ₸`;
