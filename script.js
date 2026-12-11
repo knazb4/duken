@@ -203,6 +203,41 @@ function builtinSort(input) {
 
 SORTERS.builtin = builtinSort;
 
+// ===== Шаг 8: 1000 случайных товаров =====
+
+const ORDER = [
+  ['bubble', 'Пузырьком', bubbleSort],
+  ['selection', 'Выбором', selectionSort],
+  ['insertion', 'Вставками', insertionSort],
+  ['builtin', 'Встроенный sort', builtinSort]
+];
+
+function showBenchResult(method, res) {
+  showResult(method, '1000 случайных', res);
+}
+
+const benchBtn = document.querySelector('#bench');
+const benchOut = document.querySelector('#bench-out');
+
+benchBtn.addEventListener('click', () => {
+  const big = makeProducts(1000, 7);
+  const parts = [];
+
+  ORDER.forEach(([method, name, sorter]) => {
+    const res = sorter(big);
+
+    showBenchResult(method, res);
+
+    parts.push(
+      `${name}: сравнений ${res.comparisons}, перестановок ${
+        res.swaps === undefined ? '—' : res.swaps
+      }`
+    );
+  });
+
+  benchOut.textContent = parts.join('\n');
+});
+
 // ===== Шаг 7: сортировка по отделам =====
 function byCategoryThenPrice(a, b) {
   const categoryCompare = a.category.localeCompare(b.category);
