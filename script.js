@@ -212,11 +212,69 @@ const ORDER = [
   ['builtin', 'Встроенный sort', builtinSort]
 ];
 
+// ===== Шаг 9: три вида данных =====
+
+function dataKinds() {
+  const random = makeProducts(200, 7);
+
+  const sorted = [...random].sort((a, b) => a.price - b.price);
+
+  const reversed = [...sorted].reverse();
+
+  return [
+    { label: 'случайные', list: random },
+    { label: 'по порядку', list: sorted },
+    { label: 'наоборот', list: reversed }
+  ];
+}
+
 function showBenchResult(method, res) {
   showResult(method, '1000 случайных', res);
 }
 
 const benchBtn = document.querySelector('#bench');
+const compareBtn = document.querySelector('#compare');
+const compareOut = document.querySelector('#compare-out');
+
+compareBtn.addEventListener('click', () => {
+  logBody.innerHTML = '';
+
+  const kinds = dataKinds();
+
+  const methods = [
+    ['insertion', insertionSort],
+    ['selection', selectionSort],
+    ['bubble', bubbleSort]
+  ];
+
+  const bestResults = [];
+
+  kinds.forEach((kind) => {
+    let best = null;
+
+    methods.forEach(([method, sorter]) => {
+      const res = sorter(kind.list);
+
+      showResult(method, kind.label, res);
+
+      const work = res.comparisons + res.swaps;
+
+      if (best === null || work < best.work) {
+        best = {
+          method,
+          work
+        };
+      }
+    });
+
+    bestResults.push(
+      `${kind.label} — ${METHOD_NAMES[best.method]}`
+    );
+  });
+
+  compareOut.textContent =
+    `Меньше работы: ${bestResults.join(', ')}`;
+});
 const benchOut = document.querySelector('#bench-out');
 
 benchBtn.addEventListener('click', () => {
