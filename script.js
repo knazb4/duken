@@ -58,6 +58,35 @@ const METHOD_NAMES = {
 };
 const SORTERS = {};
 
+// ===== Шаг 1: обмен двух товаров =====
+function swap(list, i, j) {
+  const temp = list[i];
+  list[i] = list[j];
+  list[j] = temp;
+}
+
+// ===== Кнопка «Наоборот» =====
+const reverseBtn = document.querySelector('#reverse');
+
+reverseBtn.addEventListener('click', () => {
+  console.log('нажали «Наоборот»');
+
+  const list = [...state.list];
+  let swaps = 0;
+
+  for (let i = 0; i < Math.floor(list.length / 2); i++) {
+    swap(list, i, list.length - 1 - i);
+    swaps++;
+  }
+
+  state.list = list;
+  resultEl.textContent = `Наоборот: перестановок ${swaps}`;
+
+  console.log(`Наоборот, перестановок: ${swaps}`);
+
+  render();
+});
+
 // ===== Вывод: витрина, строка замера, сообщение — готово =====
 function formatPrice(price) {
   return `${price} ₸`;
